@@ -1,0 +1,326 @@
+---
+import { primaryServices, allCapabilities } from '../data/siteData';
+---
+
+<section class="services-section" id="services">
+  <div class="services-glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- Top Signature Row: Left Editorial Intro + 3 High-Contrast White Service Cards (matching reference) -->
+    <div class="services-top-grid">
+      <div class="services-intro reveal">
+        <span class="eyebrow eyebrow--light">WORK &amp; SERVICES</span>
+        <h2 class="section-title section-title--light">Best Services for Signage &amp; Print</h2>
+        <div class="accent-bar"></div>
+        <p class="services-desc">
+          From glowing 3D storefront letters to fleet wraps and trade-show displays, we engineer
+          custom visual solutions that make your business impossible to miss.
+        </p>
+        <a href="#contact" class="btn btn-primary">Request Pricing</a>
+      </div>
+
+      <div class="signature-cards">
+        {
+          primaryServices.map((service, index) => (
+            <article class={`service-card reveal reveal-delay-${index + 1}`}>
+              <div class="card-icon" aria-hidden="true">
+                {service.icon === 'lightbulb' && (
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                    <path d="M9 18h6"></path>
+                    <path d="M10 22h4"></path>
+                  </svg>
+                )}
+                {service.icon === 'layers' && (
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                    <path d="M7 20h10"></path>
+                    <path d="M9 16v4"></path>
+                    <path d="M15 16v4"></path>
+                    <path d="M7 8h10"></path>
+                    <path d="M7 12h6"></path>
+                  </svg>
+                )}
+                {service.icon === 'truck' && (
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+                    <path d="M15 18H9"></path>
+                    <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+                    <circle cx="17" cy="18" r="2"></circle>
+                    <circle cx="7" cy="18" r="2"></circle>
+                  </svg>
+                )}
+              </div>
+
+              <h3 class="card-title">{service.title}</h3>
+              <p class="card-desc">{service.shortDesc}</p>
+
+              <ul class="card-list">
+                {service.highlights.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Full Verified Service Lineup from Disenyos Cover Banner & Posts -->
+    <div class="full-catalog reveal">
+      <div class="catalog-header">
+        <div>
+          <span class="catalog-kicker">COMPLETE SERVICE LINEUP</span>
+          <h3>Everything We Fabricate &amp; Print In-House</h3>
+        </div>
+        <p class="catalog-note">
+          Also offering Photobooth &amp; Magazine Booth Rentals via <strong>Disenyos Events &amp; Creative</strong>.
+        </p>
+      </div>
+
+      <div class="catalog-grid">
+        {
+          allCapabilities.map((cap) => (
+            <div class="catalog-item">
+              <div class="catalog-top">
+                <span class="catalog-dot" aria-hidden="true"></span>
+                <h4>{cap.name}</h4>
+              </div>
+              <p>{cap.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    background: var(--obsidian);
+    color: var(--surface-white);
+    padding: var(--section-pad) 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .services-glow {
+    position: absolute;
+    top: -120px;
+    left: -120px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(212, 20, 46, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .services-top-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 2.2fr;
+    gap: 2.5rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .services-desc {
+    color: var(--text-light-muted);
+    font-size: 0.96rem;
+    margin-bottom: 1.85rem;
+    line-height: 1.7;
+  }
+
+  .signature-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .service-card {
+    background: var(--surface-white);
+    color: var(--text-dark);
+    padding: 2rem 1.6rem;
+    border-radius: var(--radius-sm);
+    border-top: 4px solid var(--crimson);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 54px rgba(0, 0, 0, 0.4);
+  }
+
+  .card-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius-sm);
+    background: rgba(212, 20, 46, 0.1);
+    color: var(--crimson);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+    color: var(--text-dark);
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+  }
+
+  .card-list {
+    list-style: none;
+    border-top: 1px solid var(--border-light);
+    padding-top: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .card-list li {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .card-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.48rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--crimson);
+  }
+
+  /* Full 12-item capability matrix */
+  .full-catalog {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    z-index: 2;
+  }
+
+  .catalog-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.85rem;
+    flex-wrap: wrap;
+  }
+
+  .catalog-kicker {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--crimson-bright);
+    margin-bottom: 0.35rem;
+  }
+
+  .catalog-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--surface-white);
+  }
+
+  .catalog-note {
+    font-size: 0.88rem;
+    color: var(--text-light-muted);
+  }
+
+  .catalog-note strong {
+    color: var(--surface-white);
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .catalog-item {
+    background: var(--charcoal);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+    padding: 1.15rem 1.2rem;
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+
+  .catalog-item:hover {
+    border-color: rgba(212, 20, 46, 0.65);
+    background: var(--charcoal-elevated);
+  }
+
+  .catalog-top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .catalog-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--crimson-bright);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .catalog-item h4 {
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--surface-white);
+  }
+
+  .catalog-item p {
+    font-size: 0.8rem;
+    color: var(--text-light-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1080px) {
+    .services-top-grid {
+      grid-template-columns: 1fr;
+    }
+    .catalog-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 780px) {
+    .signature-cards {
+      grid-template-columns: 1fr;
+    }
+    .catalog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 500px) {
+    .catalog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

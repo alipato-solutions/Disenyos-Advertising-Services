@@ -1,0 +1,204 @@
+---
+import { businessInfo } from '../data/siteData';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="footer-logo-lockup">
+        <img src="/images/logo.jpg" alt="Disenyos Advertising Services" width="52" height="52" />
+        <div>
+          <span class="footer-brand-name">Disenyos</span>
+          <span class="footer-brand-sub">ADVERTISING &amp; SERVICES</span>
+        </div>
+      </a>
+      <p class="footer-tagline">
+        <strong>{businessInfo.tagline}</strong> {businessInfo.workflowTagline}. BIR-registered
+        signage fabrication, printing, laser cutting, and nationwide installation.
+      </p>
+      <p class="footer-motto">{businessInfo.motto}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Latest Projects</a></li>
+        <li><a href="#process">How We Work</a></li>
+        <li><a href="#contact">Request a Quote</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Core Services</h4>
+      <ul>
+        <li><a href="#services">Acrylic &amp; Stainless Signage</a></li>
+        <li><a href="#services">Panaflex &amp; Lightboxes</a></li>
+        <li><a href="#services">ACP &amp; Sintra Printing</a></li>
+        <li><a href="#services">UV &amp; Eco-Solvent Print</a></li>
+        <li><a href="#services">Vehicle Wrap &amp; Graphics</a></li>
+        <li><a href="#services">Laser Cutting &amp; Booths</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Direct Contact</h4>
+      <ul class="contact-list">
+        <li><a href={businessInfo.phoneHref}>{businessInfo.phoneDisplay}</a></li>
+        <li><a href={businessInfo.emailHref}>{businessInfo.email}</a></li>
+        <li>{businessInfo.location}</li>
+        <li>{businessInfo.serviceArea}</li>
+        <li>
+          <a
+            href={businessInfo.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="fb-footer-link"
+          >
+            Follow on Facebook ({businessInfo.followers}) &rarr;
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; {year} {businessInfo.name}. All rights reserved.</p>
+      <p>{businessInfo.registration} • {businessInfo.creativeTagline}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #0a0c0f;
+    color: var(--text-light-muted);
+    border-top: 3px solid var(--crimson);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 0.8fr 1fr 1.15fr;
+    gap: 2.5rem;
+    padding: 4rem 0 3rem;
+  }
+
+  .footer-logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .footer-logo-lockup img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--crimson);
+    object-fit: cover;
+  }
+
+  .footer-brand-name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--surface-white);
+    line-height: 1;
+  }
+
+  .footer-brand-sub {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--crimson-bright);
+    margin-top: 3px;
+  }
+
+  .footer-tagline {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  .footer-tagline strong {
+    color: var(--surface-white);
+  }
+
+  .footer-motto {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--surface-white);
+    background: var(--crimson);
+    padding: 0.35rem 0.75rem;
+    border-radius: 3px;
+  }
+
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--surface-white);
+    margin-bottom: 1.1rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.88rem;
+  }
+
+  .footer-col a {
+    transition: color var(--transition);
+  }
+
+  .footer-col a:hover {
+    color: var(--crimson-bright);
+  }
+
+  .fb-footer-link {
+    color: var(--crimson-bright);
+    font-weight: 700;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.35rem 0;
+    font-size: 0.8rem;
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,376 @@
+---
+import { businessInfo } from '../data/siteData';
+
+const navLinks = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Process', href: '#process' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<header class="site-header" id="site-header">
+  <div class="container nav-inner">
+    <a href="#home" class="brand" aria-label={businessInfo.name}>
+      <img
+        src="/images/logo.jpg"
+        alt="Disenyos Advertising Services logo"
+        class="brand-logo"
+        width="46"
+        height="46"
+      />
+      <div class="brand-text">
+        <span class="brand-name">Disenyos</span>
+        <span class="brand-sub">ADVERTISING &amp; SERVICES</span>
+      </div>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {
+        navLinks.map((link) => (
+          <a href={link.href} class="nav-link">
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <a
+        href={businessInfo.facebookUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-icon"
+        aria-label="Disenyos Advertising Services on Facebook"
+        title="Visit Facebook Page"
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+          <path
+            d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"
+          ></path>
+        </svg>
+      </a>
+
+      <a href="#contact" class="quote-pill">GET A QUOTE</a>
+
+      <a href={businessInfo.phoneHref} class="phone-link">
+        <span class="phone-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+            ></path>
+          </svg>
+        </span>
+        <span class="phone-number">{businessInfo.phoneDisplay}</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="container mobile-drawer-inner">
+      <nav class="mobile-links" aria-label="Mobile navigation">
+        {
+          navLinks.map((link) => (
+            <a href={link.href} class="mobile-link">
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="mobile-cta-group">
+        <a href="#contact" class="btn btn-primary" style="width: 100%;">Request Free Quote</a>
+        <a href={businessInfo.phoneHref} class="btn btn-outline-light" style="width: 100%;">
+          Call {businessInfo.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 0;
+    background: linear-gradient(180deg, rgba(15, 17, 21, 0.88) 0%, rgba(15, 17, 21, 0.35) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(15, 17, 21, 0.96);
+    backdrop-filter: blur(12px);
+    padding: 0.72rem 0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    border-bottom-color: rgba(212, 20, 46, 0.35);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--crimson);
+    box-shadow: 0 0 0 3px rgba(212, 20, 46, 0.2);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--surface-white);
+  }
+
+  .brand-sub {
+    font-family: var(--font-display);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--crimson-bright);
+    margin-top: 2px;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.85rem;
+  }
+
+  .nav-link {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.86);
+    position: relative;
+    padding: 0.3rem 0;
+    transition: color var(--transition);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: var(--crimson-bright);
+    transition: width var(--transition);
+  }
+
+  .nav-link:hover {
+    color: var(--surface-white);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .social-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all var(--transition);
+  }
+
+  .social-icon:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--surface-white);
+  }
+
+  .quote-pill {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--surface-white);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    padding: 0.55rem 1.05rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+  }
+
+  .quote-pill:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+  }
+
+  .phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--surface-white);
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .phone-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--crimson);
+    color: var(--surface-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(212, 20, 46, 0.45);
+    transition: transform var(--transition), background-color var(--transition);
+  }
+
+  .phone-link:hover .phone-badge {
+    transform: scale(1.08);
+    background: var(--crimson-bright);
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-sm);
+    padding: 0 9px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--surface-white);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .mobile-drawer {
+    background: rgba(15, 17, 21, 0.98);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.5rem 0 2rem;
+  }
+
+  .mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .mobile-link {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--surface-white);
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .mobile-cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 1120px) {
+    .phone-number {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .desktop-nav,
+    .quote-pill,
+    .social-icon {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 36);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toggle?.addEventListener('click', () => {
+    if (!drawer) return;
+    const isHidden = drawer.hasAttribute('hidden');
+    if (isHidden) {
+      drawer.removeAttribute('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+    } else {
+      drawer.setAttribute('hidden', '');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  drawer?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      drawer.setAttribute('hidden', '');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>

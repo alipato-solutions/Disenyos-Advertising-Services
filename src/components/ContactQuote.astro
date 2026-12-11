@@ -1,0 +1,411 @@
+---
+import { businessInfo, allCapabilities } from '../data/siteData';
+---
+
+<section class="contact-section" id="contact">
+  <div class="contact-bg-accent" aria-hidden="true"></div>
+
+  <div class="container contact-grid">
+    <!-- Left Direct Contact Info -->
+    <div class="contact-info reveal">
+      <span class="eyebrow eyebrow--light">GET IN TOUCH</span>
+      <h2 class="section-title section-title--light">Ready To Make Your Brand Stand Out?</h2>
+      <div class="accent-bar"></div>
+      <p class="contact-lead">
+        Send us your logo, dimensions, or signage concept for a fast quotation. We fabricate in
+        South Caloocan and install nationwide across the Philippines.
+      </p>
+
+      <div class="info-cards">
+        <a href={businessInfo.phoneHref} class="info-card">
+          <div class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              ></path>
+            </svg>
+          </div>
+          <div>
+            <span class="info-label">Call or Text</span>
+            <strong>{businessInfo.phoneDisplay}</strong>
+            <span class="info-sub">Also reachable via {businessInfo.phoneAlt}</span>
+          </div>
+        </a>
+
+        <a href={businessInfo.emailHref} class="info-card">
+          <div class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="info-label">Email Artwork &amp; Specs</span>
+            <strong>{businessInfo.email}</strong>
+            <span class="info-sub">BIR Official Receipts &amp; Formal Quotations</span>
+          </div>
+        </a>
+
+        <div class="info-card">
+          <div class="info-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <span class="info-label">Workshop &amp; Coverage</span>
+            <strong>{businessInfo.location}</strong>
+            <span class="info-sub">{businessInfo.serviceArea}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="direct-buttons">
+        <a
+          href={businessInfo.messengerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Message on Facebook Messenger
+        </a>
+        <a
+          href={businessInfo.facebookUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-light"
+        >
+          Facebook Page
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Interactive Quote Builder -->
+    <div class="quote-card reveal reveal-delay-1">
+      <div class="quote-card-head">
+        <h3>Request a Free Signage Quote</h3>
+        <p>Fill out your project details below to prepare a ready-to-send inquiry.</p>
+      </div>
+
+      <form id="quote-form" class="quote-form">
+        <div class="form-row">
+          <label class="field">
+            <span>Your Name *</span>
+            <input type="text" name="name" required placeholder="e.g. Juan Dela Cruz" />
+          </label>
+          <label class="field">
+            <span>Business / Brand Name</span>
+            <input type="text" name="business" placeholder="e.g. Cafe Manila" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Mobile Number *</span>
+            <input type="tel" name="phone" required placeholder="09XX XXX XXXX" />
+          </label>
+          <label class="field">
+            <span>Installation Location *</span>
+            <input type="text" name="location" required placeholder="City / Province" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Service Needed *</span>
+          <select name="service" required>
+            <option value="">Select a signage or print service...</option>
+            {allCapabilities.map((c) => <option value={c.name}>{c.name}</option>)}
+            <option value="Custom / Multiple Services">Custom / Multiple Services</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Project Details &amp; Approximate Size</span>
+          <textarea
+            name="details"
+            rows="4"
+            placeholder="Tell us the approximate dimensions (ft/m), indoor or outdoor, illuminated or non-lit, and target date..."
+          ></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Prepare Quote &amp; Send via Email
+          </button>
+          <button type="button" id="copy-quote-btn" class="btn btn-outline-dark" style="width: 100%;">
+            Copy Inquiry &amp; Open Messenger
+          </button>
+        </div>
+
+        <div class="form-feedback" id="form-feedback" hidden role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    position: relative;
+    padding: var(--section-pad) 0;
+    background: var(--obsidian);
+    color: var(--surface-white);
+    overflow: hidden;
+  }
+
+  .contact-bg-accent {
+    position: absolute;
+    right: -140px;
+    bottom: -140px;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(212, 20, 46, 0.28) 0%, transparent 68%);
+    pointer-events: none;
+  }
+
+  .contact-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(2.25rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .contact-lead {
+    color: var(--text-light-muted);
+    font-size: 0.98rem;
+    margin-bottom: 2rem;
+  }
+
+  .info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .info-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--charcoal);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-sm);
+    padding: 1.15rem 1.25rem;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+
+  a.info-card:hover {
+    border-color: var(--crimson-bright);
+    transform: translateX(4px);
+  }
+
+  .info-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-sm);
+    background: rgba(212, 20, 46, 0.16);
+    color: var(--crimson-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .info-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--crimson-bright);
+  }
+
+  .info-card strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--surface-white);
+  }
+
+  .info-sub {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light-muted);
+  }
+
+  .direct-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  /* Quote Form Card */
+  .quote-card {
+    background: var(--surface-white);
+    color: var(--text-dark);
+    border-radius: var(--radius-md);
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-top: 5px solid var(--crimson);
+    box-shadow: var(--shadow-bold);
+  }
+
+  .quote-card-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.35rem;
+  }
+
+  .quote-card-head p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1.65rem;
+  }
+
+  .quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field span {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    background: var(--surface-offwhite);
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 0.78rem 0.95rem;
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--crimson);
+    background: var(--surface-white);
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    margin-top: 0.4rem;
+  }
+
+  .form-feedback {
+    background: #eefaf2;
+    border: 1px solid #8ad4a4;
+    color: #15592e;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (max-width: 960px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script define:vars={{ email: businessInfo.email, messengerUrl: businessInfo.messengerUrl }}>
+  const form = document.getElementById('quote-form');
+  const copyBtn = document.getElementById('copy-quote-btn');
+  const feedback = document.getElementById('form-feedback');
+
+  function buildSummary() {
+    if (!(form instanceof HTMLFormElement)) return null;
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const business = String(data.get('business') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const location = String(data.get('location') || '').trim();
+    const service = String(data.get('service') || '').trim();
+    const details = String(data.get('details') || '').trim();
+
+    return {
+      subject: `Signage Quote Inquiry: ${service || 'Custom Project'}${business ? ` — ${business}` : ''}`,
+      body: [
+        'Hello Disenyos Advertising Services,',
+        '',
+        `Name: ${name || 'N/A'}`,
+        `Business/Brand: ${business || 'N/A'}`,
+        `Mobile: ${phone || 'N/A'}`,
+        `Location: ${location || 'N/A'}`,
+        `Service Needed: ${service || 'N/A'}`,
+        `Project Details: ${details || 'Requesting quotation & consultation.'}`,
+      ].join('\n'),
+    };
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const summary = buildSummary();
+    if (!summary) return;
+
+    const mailto = `mailto:${email}?subject=${encodeURIComponent(summary.subject)}&body=${encodeURIComponent(summary.body)}`;
+    window.location.href = mailto;
+
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.textContent =
+        'Your quotation email is ready! If your mail app did not open, click "Copy Inquiry & Open Messenger" below.';
+    }
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    if (form instanceof HTMLFormElement && !form.reportValidity()) return;
+    const summary = buildSummary();
+    if (!summary) return;
+
+    try {
+      await navigator.clipboard.writeText(summary.body);
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.textContent =
+          'Quote summary copied to your clipboard! Paste it directly in Facebook Messenger to chat with Disenyos.';
+      }
+    } catch {
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.textContent = 'Opening Facebook Messenger for Disenyos Advertising Services...';
+      }
+    }
+    window.open(messengerUrl, '_blank', 'noopener,noreferrer');
+  });
+</script>

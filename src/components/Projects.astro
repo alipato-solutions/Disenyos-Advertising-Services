@@ -1,0 +1,580 @@
+---
+import { projects } from '../data/siteData';
+
+const filters = [
+  { key: 'all', label: 'All Projects' },
+  { key: '3d-led', label: '3D & LED Signage' },
+  { key: 'lightboxes', label: 'Lightboxes & Transit' },
+  { key: 'interior', label: 'Interior & Display' },
+  { key: 'vehicle-wraps', label: 'Vehicle Wraps' },
+];
+---
+
+<section class="projects-section" id="projects">
+  <!-- Subtle Topographic Contour Pattern matching the reference image -->
+  <div class="topo-bg" aria-hidden="true"></div>
+
+  <div class="container projects-inner">
+    <div class="projects-header reveal">
+      <span class="eyebrow">RECENTLY COMPLETED</span>
+      <h2 class="section-title">Our Latest Projects</h2>
+      <div class="accent-bar accent-bar--center"></div>
+      <p class="projects-sub">
+        Real installations fabricated and mounted by the Disenyos team across Metro Manila, Bulacan,
+        Pampanga, and commercial venues nationwide.
+      </p>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+        {
+          filters.map((f, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class={`filter-btn ${idx === 0 ? 'is-active' : ''}`}
+              data-filter={f.key}
+            >
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
+      {
+        projects.map((project, idx) => (
+          <article
+            class="project-card reveal"
+            data-category={project.category}
+            data-index={idx}
+            data-title={project.title}
+            data-client={project.client}
+            data-location={project.location}
+            data-specs={project.specs}
+            data-catlabel={project.categoryLabel}
+            data-image={project.image}
+          >
+            <button
+              type="button"
+              class="project-trigger"
+              aria-label={`View project: ${project.client} — ${project.title}`}
+            >
+              <div class="project-media">
+                <img
+                  src={project.image}
+                  alt={`${project.client} — ${project.title}`}
+                  loading="lazy"
+                />
+                <span class="project-badge">{project.categoryLabel}</span>
+                <div class="project-overlay">
+                  <span class="overlay-client">{project.client}</span>
+                  <h3 class="overlay-title">{project.title}</h3>
+                  <span class="overlay-meta">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    {project.location}
+                  </span>
+                </div>
+              </div>
+            </button>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div class="lightbox" id="project-lightbox" hidden role="dialog" aria-modal="true" aria-label="Project details">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">
+        &times;
+      </button>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous project">
+          &#8592;
+        </button>
+        <img id="lightbox-img" src="" alt="" />
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next project">
+          &#8594;
+        </button>
+      </div>
+
+      <div class="lightbox-info">
+        <div class="lightbox-meta-row">
+          <span class="lightbox-tag" id="lightbox-tag"></span>
+          <span class="lightbox-loc" id="lightbox-loc"></span>
+        </div>
+        <h3 id="lightbox-client"></h3>
+        <p class="lightbox-title" id="lightbox-title"></p>
+        <p class="lightbox-specs" id="lightbox-specs"></p>
+        <a href="#contact" class="btn btn-primary lightbox-cta" id="lightbox-quote-btn">
+          Inquire Similar Project
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-section {
+    position: relative;
+    padding: var(--section-pad) 0;
+    background-color: var(--surface-offwhite);
+    overflow: hidden;
+  }
+
+  /* Subtle Architectural Topographic SVG Pattern */
+  .topo-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.42;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23d4d8e2' stroke-width='1.1'%3E%3Cpath d='M-50 120 C 90 60, 180 210, 320 140 C 460 70, 520 190, 650 130'/%3E%3Cpath d='M-50 200 C 110 130, 210 290, 350 210 C 490 130, 530 260, 650 210'/%3E%3Cpath d='M-50 300 C 80 240, 230 370, 370 300 C 500 230, 540 350, 650 290'/%3E%3Cpath d='M-50 400 C 120 330, 200 470, 360 390 C 510 310, 550 440, 650 390'/%3E%3Cpath d='M-50 500 C 100 440, 240 560, 390 480 C 520 410, 560 520, 650 480'/%3E%3Ccircle cx='490' cy='110' r='95'/%3E%3Ccircle cx='490' cy='110' r='62'/%3E%3Ccircle cx='120' cy='470' r='110'/%3E%3Ccircle cx='120' cy='470' r='70'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 620px 620px;
+  }
+
+  .projects-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .projects-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 2.75rem;
+  }
+
+  .projects-sub {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+  }
+
+  .filter-btn {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.62rem 1.2rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-light);
+    background: var(--surface-white);
+    color: var(--text-dark);
+    transition: all var(--transition);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+
+  .filter-btn.is-active {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--surface-white);
+    box-shadow: 0 8px 20px -6px rgba(212, 20, 46, 0.5);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.45rem;
+  }
+
+  .project-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--obsidian);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .project-card[hidden] {
+    display: none;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-bold);
+  }
+
+  .project-trigger {
+    display: block;
+    width: 100%;
+    border: none;
+    background: none;
+    padding: 0;
+    text-align: left;
+  }
+
+  .project-media {
+    position: relative;
+    aspect-ratio: 4 / 3.4;
+    overflow: hidden;
+  }
+
+  .project-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-card:hover .project-media img {
+    transform: scale(1.07);
+  }
+
+  .project-badge {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(15, 17, 21, 0.82);
+    color: var(--surface-white);
+    border-left: 3px solid var(--crimson-bright);
+    padding: 0.32rem 0.65rem;
+    border-radius: 2px;
+    backdrop-filter: blur(6px);
+  }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(12, 14, 18, 0.04) 24%,
+      rgba(12, 14, 18, 0.78) 64%,
+      rgba(12, 14, 18, 0.96) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.35rem;
+    color: var(--surface-white);
+    transition: background var(--transition);
+  }
+
+  .project-card:hover .project-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(212, 20, 46, 0.18) 0%,
+      rgba(12, 14, 18, 0.84) 62%,
+      rgba(12, 14, 18, 0.98) 100%
+    );
+  }
+
+  .overlay-client {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ff4f67;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+    margin-bottom: 0.25rem;
+  }
+
+  .overlay-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 0.45rem;
+  }
+
+  .overlay-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    color: var(--text-light-muted);
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 12, 16, 0.88);
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox-dialog {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1020px;
+    background: var(--charcoal);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 17, 21, 0.75);
+    color: var(--surface-white);
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition);
+  }
+
+  .lightbox-close:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+  }
+
+  .lightbox-stage {
+    position: relative;
+    background: var(--obsidian);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 440px;
+    max-height: 76vh;
+  }
+
+  .lightbox-stage img {
+    width: 100%;
+    height: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+  }
+
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 17, 21, 0.75);
+    color: var(--surface-white);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition);
+  }
+
+  .lightbox-nav:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+  }
+
+  .lightbox-prev {
+    left: 0.9rem;
+  }
+
+  .lightbox-next {
+    right: 0.9rem;
+  }
+
+  .lightbox-info {
+    padding: 2.2rem 2rem;
+    color: var(--surface-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .lightbox-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+  }
+
+  .lightbox-tag {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: var(--crimson);
+    padding: 0.28rem 0.65rem;
+    border-radius: 2px;
+  }
+
+  .lightbox-loc {
+    font-size: 0.8rem;
+    color: var(--text-light-muted);
+  }
+
+  .lightbox-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.45rem;
+  }
+
+  .lightbox-title {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--led-gold);
+    margin-bottom: 1rem;
+  }
+
+  .lightbox-specs {
+    font-size: 0.92rem;
+    color: var(--text-light-muted);
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
+  }
+
+  @media (max-width: 960px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lightbox-dialog {
+      grid-template-columns: 1fr;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .lightbox-stage {
+      min-height: 260px;
+      max-height: 46vh;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
+  const lightbox = document.getElementById('project-lightbox');
+  const backdrop = document.getElementById('lightbox-backdrop');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+  const quoteBtn = document.getElementById('lightbox-quote-btn');
+
+  const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lbTag = document.getElementById('lightbox-tag');
+  const lbLoc = document.getElementById('lightbox-loc');
+  const lbClient = document.getElementById('lightbox-client');
+  const lbTitle = document.getElementById('lightbox-title');
+  const lbSpecs = document.getElementById('lightbox-specs');
+
+  let visibleCards = cards;
+  let currentIndex = 0;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.filter || 'all';
+      filterBtns.forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+      });
+
+      cards.forEach((card) => {
+        const match = key === 'all' || card.dataset.category === key;
+        if (match) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+
+      visibleCards = cards.filter((c) => !c.hasAttribute('hidden'));
+    });
+  });
+
+  function renderLightbox(idx: number) {
+    if (!visibleCards.length) return;
+    currentIndex = (idx + visibleCards.length) % visibleCards.length;
+    const card = visibleCards[currentIndex];
+    if (lbImg) {
+      lbImg.src = card.dataset.image || '';
+      lbImg.alt = `${card.dataset.client || ''} — ${card.dataset.title || ''}`;
+    }
+    if (lbTag) lbTag.textContent = card.dataset.catlabel || '';
+    if (lbLoc) lbLoc.textContent = card.dataset.location || '';
+    if (lbClient) lbClient.textContent = card.dataset.client || '';
+    if (lbTitle) lbTitle.textContent = card.dataset.title || '';
+    if (lbSpecs) lbSpecs.textContent = card.dataset.specs || '';
+  }
+
+  function openLightbox(card: HTMLElement) {
+    visibleCards = cards.filter((c) => !c.hasAttribute('hidden'));
+    const idx = visibleCards.indexOf(card);
+    renderLightbox(idx >= 0 ? idx : 0);
+    lightbox?.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox?.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach((card) => {
+    card.querySelector('.project-trigger')?.addEventListener('click', () => openLightbox(card));
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  backdrop?.addEventListener('click', closeLightbox);
+  quoteBtn?.addEventListener('click', closeLightbox);
+  prevBtn?.addEventListener('click', () => renderLightbox(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => renderLightbox(currentIndex + 1));
+
+  window.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.hasAttribute('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') renderLightbox(currentIndex - 1);
+    if (e.key === 'ArrowRight') renderLightbox(currentIndex + 1);
+  });
+</script>
