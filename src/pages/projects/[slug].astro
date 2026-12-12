@@ -1,0 +1,420 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import Projects from '../../components/Projects.astro';
+import {
+  businessInfo,
+  projects,
+  projectCategories,
+  services,
+  type ProjectCategory,
+} from '../../data/siteData';
+
+export function getStaticPaths() {
+  return projectCategories.map((cat) => ({ params: { slug: cat.slug }, props: { cat } }));
+}
+
+interface Props {
+  cat: ProjectCategory;
+}
+
+const { cat } = Astro.props;
+const count = projects.filter((p) => p.category === cat.key).length;
+const service = services.find((s) => s.slug === cat.serviceSlug);
+const others = projectCategories
+  .filter((c) => c.slug !== cat.slug)
+  .map((c) => ({ ...c, count: projects.filter((p) => p.category === c.key).length }));
+---
+
+<Layout
+  title={`${cat.label} Projects | ${businessInfo.name}`}
+  description={`${cat.label} projects by ${businessInfo.name}. ${cat.intro}`}
+>
+  <Navbar current={cat.slug} />
+  <main>
+    <section class="cat-hero">
+      <div class="cat-hero-bg" aria-hidden="true">
+        <img src={cat.image} alt="" width="1600" height="900" fetchpriority="high" />
+      </div>
+      <div class="container cat-hero-inner">
+        <nav class="crumbs hero-in" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/#projects">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{cat.label}</span>
+        </nav>
+        <p class="cat-count hero-in" style="--d: 80ms">
+          <span class="cat-count-num">{String(count).padStart(2, '0')}</span>
+          {count === 1 ? 'COMPLETED JOB' : 'COMPLETED JOBS'}
+        </p>
+        <h1 class="cat-title hero-in" style="--d: 160ms">{cat.label}</h1>
+        <p class="cat-headline hero-in" style="--d: 240ms">{cat.headline}</p>
+        <p class="cat-intro hero-in" style="--d: 300ms">{cat.intro}</p>
+        <div class="cat-actions hero-in" style="--d: 380ms">
+          <a href="/#contact" class="btn btn-primary">Inquire a Similar Project</a>
+          {service && (
+            <a href={`/services/${service.slug}/`} class="btn btn-outline-light">
+              See the Service
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <Projects category={cat.key} />
+
+    <section class="cat-more">
+      <div class="container">
+        <div class="cat-more-head reveal">
+          <span class="eyebrow">MORE PROJECTS</span>
+          <a href="/#projects" class="all-link">View all projects &rarr;</a>
+        </div>
+        <ul class="cat-grid">
+          {
+            others.map((c, i) => (
+              <li class={`reveal reveal-delay-${(i % 3) + 1}`}>
+                <a href={`/projects/${c.slug}/`} class="cat-card">
+                  <img src={c.image} alt="" loading="lazy" width="500" height="380" />
+                  <span class="cat-card-shade" aria-hidden="true" />
+                  <span class="cat-card-text">
+                    <strong>{c.label}</strong>
+                    <span>
+                      {c.count} {c.count === 1 ? 'job' : 'jobs'} &rarr;
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="cat-cta">
+      <div class="container cat-cta-inner reveal">
+        <div>
+          <h2>Want something like this?</h2>
+          <p>Send us your logo, size and location. We reply on Messenger and email.</p>
+        </div>
+        <div class="cat-cta-actions">
+          <a href={businessInfo.messengerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-light">
+            Message Us
+          </a>
+          <a href={businessInfo.emailHref} class="btn btn-ghost">{businessInfo.email}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .cat-hero {
+    position: relative;
+    min-height: 62vh;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(8rem, 14vw, 10rem) 0 clamp(3rem, 6vw, 4.5rem);
+    background: var(--obsidian);
+    color: var(--surface-white);
+    overflow: hidden;
+  }
+
+  .cat-hero-bg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .cat-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: heroZoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .cat-hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 17, 21, 0.94) 0%, rgba(15, 17, 21, 0.78) 45%, rgba(15, 17, 21, 0.35) 100%),
+      linear-gradient(0deg, rgba(15, 17, 21, 0.9) 0%, transparent 50%);
+  }
+
+  .cat-hero-inner {
+    position: relative;
+    max-width: var(--container-max);
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-light-muted);
+    margin-bottom: 1.4rem;
+  }
+
+  .crumbs a {
+    transition: color var(--transition);
+  }
+
+  .crumbs a:hover,
+  .crumbs [aria-current] {
+    color: var(--surface-white);
+  }
+
+  .cat-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: var(--crimson-bright);
+  }
+
+  .cat-count-num {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 0.4rem;
+    border-radius: var(--radius-sm);
+    background: var(--crimson);
+    color: var(--surface-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.02em;
+  }
+
+  .cat-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0.9rem 0 0.9rem;
+  }
+
+  .cat-headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+    font-weight: 600;
+    color: var(--led-gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .cat-intro {
+    max-width: 52ch;
+    color: var(--text-light-muted);
+    line-height: 1.7;
+    margin-bottom: 1.8rem;
+  }
+
+  .cat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .hero-in {
+    animation: heroIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes heroIn {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+  }
+
+  @keyframes heroZoom {
+    from {
+      transform: scale(1.12);
+      opacity: 0.4;
+    }
+  }
+
+  /* more categories */
+  .cat-more {
+    padding: 0 0 var(--section-pad);
+    background: var(--surface-offwhite);
+  }
+
+  .cat-more-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border-light);
+    margin-bottom: 1.4rem;
+  }
+
+  .all-link {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--crimson);
+    border-bottom: 2px solid transparent;
+    transition: border-color var(--transition);
+  }
+
+  .all-link:hover {
+    border-color: var(--crimson);
+  }
+
+  .cat-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .cat-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3.2;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    color: var(--surface-white);
+  }
+
+  .cat-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cat-card-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(15, 17, 21, 0.92) 0%, rgba(15, 17, 21, 0.1) 65%);
+    transition: background-color var(--transition);
+  }
+
+  .cat-card-text {
+    position: absolute;
+    left: 1.1rem;
+    right: 1.1rem;
+    bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .cat-card-text strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .cat-card-text span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--crimson-bright);
+    transition: transform var(--transition);
+  }
+
+  .cat-card:hover img {
+    transform: scale(1.08);
+  }
+
+  .cat-card:hover .cat-card-shade {
+    background-color: rgba(212, 20, 46, 0.18);
+  }
+
+  .cat-card:hover .cat-card-text span {
+    transform: translateX(4px);
+  }
+
+  .cat-card:focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 3px;
+  }
+
+  /* CTA */
+  .cat-cta {
+    background: linear-gradient(120deg, var(--crimson-dark), var(--crimson) 60%, var(--crimson-bright));
+    color: var(--surface-white);
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+  }
+
+  .cat-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .cat-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+
+  .cat-cta p {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .cat-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .btn-light {
+    background: var(--surface-white);
+    color: var(--crimson-dark);
+    border-color: var(--surface-white);
+  }
+
+  .btn-light:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.45);
+  }
+
+  .btn-ghost {
+    color: var(--surface-white);
+    border-color: rgba(255, 255, 255, 0.5);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--surface-white);
+  }
+
+  @media (max-width: 1000px) {
+    .cat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cat-grid {
+      grid-template-columns: 1fr;
+    }
+    .cat-actions .btn,
+    .cat-cta-actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-in,
+    .cat-hero-bg img {
+      animation: none;
+    }
+  }
+</style>

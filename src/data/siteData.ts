@@ -12,11 +12,72 @@ export interface CapabilityItem {
   detail: string;
 }
 
+export type ProjectCategoryKey = '3d-led' | 'lightboxes' | 'interior' | 'displays' | 'vehicle-wraps';
+
+export interface ProjectCategory {
+  key: ProjectCategoryKey;
+  slug: string;
+  label: string;
+  headline: string;
+  intro: string;
+  image: string;
+  serviceSlug: string;
+}
+
+/* Project categories: one page each at /projects/<slug>/ (headline + intro written for the demo). */
+export const projectCategories: ProjectCategory[] = [
+  {
+    key: '3d-led',
+    slug: '3d-led-signage',
+    label: '3D & LED Signage',
+    headline: 'Built-up letters that own the street.',
+    intro: 'Storefront and facade signs in 3D acrylic and stainless steel, lit from behind or within.',
+    image: '/images/projects/typica-coffee.jpg',
+    serviceSlug: 'acrylic-stainless-steel-signage',
+  },
+  {
+    key: 'lightboxes',
+    slug: 'lightboxes-transit',
+    label: 'Lightboxes & Transit',
+    headline: 'Signs that glow from dusk to dawn.',
+    intro: 'Lightboxes for shops, service centres and the EDSA Carousel, fabricated in our shop and installed at night.',
+    image: '/images/projects/guadalupe-station-wide.jpg',
+    serviceSlug: 'lightboxes-illuminated-signage',
+  },
+  {
+    key: 'interior',
+    slug: 'interior-reception',
+    label: 'Interior & Reception',
+    headline: 'First impressions, right at the front desk.',
+    intro: 'Reception logos, feature walls and wall lettering for clinics, offices and cafes.',
+    image: '/images/projects/essence-derm.jpg',
+    serviceSlug: 'acrylic-stainless-steel-signage',
+  },
+  {
+    key: 'displays',
+    slug: 'displays-events',
+    label: 'Displays & Events',
+    headline: 'Pieces made to be looked at up close.',
+    intro: 'Trade-show pedestals, table standees and event displays, laser-cut and finished by hand.',
+    image: '/images/projects/viomi-pedestal.jpg',
+    serviceSlug: 'event-backdrops-promotional-displays',
+  },
+  {
+    key: 'vehicle-wraps',
+    slug: 'vehicle-wraps',
+    label: 'Vehicle Wraps',
+    headline: 'Your brand, on the move.',
+    intro: 'Large-format printed wraps that turn vans and box trucks into rolling billboards.',
+    image: '/images/projects/nami-truck-side.jpg',
+    serviceSlug: 'digital-large-format-printing',
+  },
+];
+
 export interface ProjectItem {
   id: string;
   title: string;
   client: string;
-  category: '3d-led' | 'lightboxes' | 'vehicle-wraps' | 'interior';
+  category: ProjectCategoryKey;
   categoryLabel: string;
   location: string;
   specs: string;
@@ -40,7 +101,8 @@ export const businessInfo = {
   facebookUrl: 'https://www.facebook.com/profile.php?id=100063655675509',
   messengerUrl: 'https://www.facebook.com/messages/t/100063655675509/',
   featuredReelUrl: 'https://www.facebook.com/reel/2490351861442217/',
-  location: 'South Caloocan, Metro Manila',
+  location: 'Reparo Rd. Caloocan',
+  established: '2015',
   serviceArea: 'Nationwide Service (Metro Manila & Provinces)',
   followers: '5.9K+',
   registration: 'BIR Registered Business',
@@ -147,7 +209,7 @@ export const projects: ProjectItem[] = [
     title: 'Circular Gold Mirror Reception Signage',
     client: 'Essence Derm Aesthetic Center',
     category: 'interior',
-    categoryLabel: 'Interior & Display',
+    categoryLabel: 'Interior & Reception',
     location: 'Premier — Angeles, Pampanga',
     specs: 'Custom circular frosted acrylic reception centerpiece with mirror gold stainless trim, raised lettering, and warm LED backlighting.',
     image: '/images/projects/essence-derm.jpg',
@@ -158,7 +220,7 @@ export const projects: ProjectItem[] = [
     title: 'LED-Cove Corporate Reception Feature Wall',
     client: 'Smartdent Trading',
     category: 'interior',
-    categoryLabel: 'Interior & Display',
+    categoryLabel: 'Interior & Reception',
     location: 'Metro Manila',
     specs: 'Illuminated 3D green & charcoal acrylic corporate logo plus full-color partner brand wall graphics inside a warm cove-lit recess.',
     image: '/images/projects/smartdent-trading.jpg',
@@ -185,11 +247,41 @@ export const projects: ProjectItem[] = [
     image: '/images/projects/nami-truck-side.jpg',
   },
   {
+    id: 'rsystem-icons',
+    title: 'Backlit Automotive Service Icon Lightboxes',
+    client: 'R. System Automobile Service Center',
+    category: 'lightboxes',
+    categoryLabel: 'Lightboxes & Transit',
+    location: 'Metro Manila',
+    specs: 'A row of square black lightboxes with orange-outlined, warm-lit service icons wrapping the corner of the shop front.',
+    image: '/images/projects/rsystem-icons.jpg',
+  },
+  {
+    id: 'guadalupe-install',
+    title: 'Night Installation of Station Signage',
+    client: 'Guadalupe Station (MMDA / DOTr)',
+    category: 'lightboxes',
+    categoryLabel: 'Lightboxes & Transit',
+    location: 'EDSA Guadalupe, Makati',
+    specs: 'Our crew mounting the pill-shaped station lightbox from scaffolding during a night shift, with the road cordoned off.',
+    image: '/images/projects/guadalupe-station-install.jpg',
+  },
+  {
+    id: 'nami-truck-rear',
+    title: 'Box Truck Rear Door Wrap',
+    client: 'Nami Art Gallery (MANILART)',
+    category: 'vehicle-wraps',
+    categoryLabel: 'Vehicle Wraps',
+    location: 'Metro Manila',
+    specs: 'Black rear-door wrap with gold metallic logo, QR code, branch addresses and required LTFRB markings.',
+    image: '/images/projects/nami-truck-rear.jpg',
+  },
+  {
     id: 'nosh-standee',
     title: 'Oval Gold Mirror & Acrylic Table Standee',
     client: 'NOSH Catering',
-    category: 'interior',
-    categoryLabel: 'Interior & Display',
+    category: 'displays',
+    categoryLabel: 'Displays & Events',
     location: 'Metro Manila',
     specs: 'Bespoke emerald-green textured oval display with laser-cut mirror gold acrylic lettering and brushed metallic pedestal base.',
     image: '/images/projects/nosh-standee.jpg',
@@ -199,7 +291,7 @@ export const projects: ProjectItem[] = [
     title: 'Laser-Cut 3D Matte Black Cafe Wall Text',
     client: 'Specialty Coffee Interior',
     category: 'interior',
-    categoryLabel: 'Interior & Display',
+    categoryLabel: 'Interior & Reception',
     location: 'Metro Manila',
     specs: 'Clean laser-cut 3D matte black acrylic typography installed with precision spacing over a curved minimalist accent wall.',
     image: '/images/projects/cafe-wall-acrylic.jpg',
@@ -218,8 +310,8 @@ export const projects: ProjectItem[] = [
     id: 'viomi-pedestal',
     title: 'Illuminated Acrylic LED Trade-Show Pedestal',
     client: 'VIOMI / Zone 3 Minerals',
-    category: 'lightboxes',
-    categoryLabel: 'Lightboxes & Transit',
+    category: 'displays',
+    categoryLabel: 'Displays & Events',
     location: 'Exhibition Display',
     specs: 'Custom-fabricated matte black exhibition plinth with clear acrylic showcase collar and integrated LED edge lighting.',
     image: '/images/projects/viomi-pedestal.jpg',
@@ -251,4 +343,176 @@ export const verifiedClients = [
   'Kubo sa Bayan II',
   'NOSH Catering',
   'VIOMI / Zone 3 Minerals',
+];
+
+/* ------------------------------------------------------------------
+   Client form (Dec 2026): the 7 services, word for word, each with its
+   own page at /services/<slug>. Titles are the client's; the blurbs,
+   lists and "good for" lines are written for the demo (see HANDOFF).
+   ------------------------------------------------------------------ */
+export type ServiceIcon = 'print' | 'letters' | 'sticker' | 'laser' | 'light' | 'event' | 'install';
+
+export interface ServicePage {
+  slug: string;
+  title: string;
+  navBlurb: string;
+  icon: ServiceIcon;
+  image: string;
+  imageAlt: string;
+  headline: string;
+  intro: string;
+  offerings: { name: string; detail: string }[];
+  goodFor: string[];
+  projectIds: string[];
+}
+
+export const whyChoose =
+  'We combine printing, design, and in-house fabrication to deliver customized solutions in one place. Every product is digitally designed and computer-generated, then precision laser-cut using advanced equipment to ensure accurate dimensions, clean edges, consistent quality, and detailed finishes. With a focus on quality craftsmanship, affordable options, and reliable service, we help bring your brand to life.';
+
+export const targetAudience = [
+  'Small & Medium-Sized Businesses',
+  'Corporate Clients',
+  'Contractors',
+  'Construction Agencies',
+  'Individuals',
+];
+
+export const bestSeller = 'Signage Fabrication';
+export const shopLine = 'Signage Fabrication all in one shop';
+export const pricingNote = 'All are customized';
+
+export const services: ServicePage[] = [
+  {
+    slug: 'digital-large-format-printing',
+    title: 'Digital and Large-Format Printing',
+    navBlurb: 'Tarpaulin, Sintra, wall graphics & vehicle wraps',
+    icon: 'print',
+    image: '/images/projects/nami-truck-side.jpg',
+    imageAlt: 'Full side wrap printed in large format on a commercial box truck for Nami Art Gallery',
+    headline: 'Big prints that stay sharp up close.',
+    intro:
+      'From a single tarpaulin to a full fleet of wrapped trucks, we print in large format on the material that fits the job, then cut, mount or install it for you.',
+    offerings: [
+      { name: 'Tarpaulin & Banners', detail: 'Store openings, promos, construction site hoardings and event banners in any size.' },
+      { name: 'Sintra & Foam Boards', detail: 'Rigid printed boards for wall displays, menu boards and point-of-sale signs.' },
+      { name: 'Wall & Window Graphics', detail: 'Full-colour murals, partner brand walls and frosted window vinyl.' },
+      { name: 'Vehicle Wraps', detail: 'Full or partial wraps for cars, vans and box trucks that turn a fleet into moving billboards.' },
+    ],
+    goodFor: ['Store launches & sales', 'Construction hoardings', 'Fleet branding', 'Office walls'],
+    projectIds: ['nami-truck-side', 'smartdent-trading', 'guadalupe-station'],
+  },
+  {
+    slug: 'acrylic-stainless-steel-signage',
+    title: 'Acrylic and Stainless Steel Signage',
+    navBlurb: '3D built-up letters, mirror gold & silver logos',
+    icon: 'letters',
+    image: '/images/projects/casa-de-lucas.jpg',
+    imageAlt: 'Mirror stainless steel script sign with warm halo lighting for Casa de Lucas',
+    headline: 'Your logo, built in 3D and made to last.',
+    intro:
+      'Our signature work. Acrylic and stainless steel letters are drawn on the computer, laser-cut to the millimetre and finished by hand for storefronts, lobbies and reception walls.',
+    offerings: [
+      { name: '3D Built-Up Acrylic Letters', detail: 'Solid or lit channel letters in any colour, matte or gloss.' },
+      { name: 'Mirror & Brushed Stainless', detail: 'Gold, silver and rose-gold finishes for premium lobbies and facades.' },
+      { name: 'Halo-Lit & Backlit Signs', detail: 'Warm LED glow behind the letters for a clean night-time look.' },
+      { name: 'Reception & Table-Top Signs', detail: 'Logo walls, standees and desk signs for clinics, offices and caterers.' },
+    ],
+    goodFor: ['Storefronts', 'Corporate lobbies', 'Clinics & salons', 'Cafes & restaurants'],
+    projectIds: ['casa-de-lucas', 'typica-coffee', 'essence-derm', 'rsystem-facade'],
+  },
+  {
+    slug: 'uv-sticker-printing',
+    title: 'UV Printing and Sticker Printing',
+    navBlurb: 'Direct UV print on acrylic, die-cut stickers & labels',
+    icon: 'sticker',
+    image: '/images/projects/smartdent-trading.jpg',
+    imageAlt: 'Full-colour partner brand graphics and acrylic logo on the Smartdent Trading reception wall',
+    headline: 'Full colour, printed straight onto almost anything.',
+    intro:
+      'UV printing puts sharp, fade-resistant colour directly on acrylic, Sintra, wood and metal. For smaller jobs we print and die-cut stickers, decals and labels in any shape.',
+    offerings: [
+      { name: 'Direct UV Print', detail: 'On acrylic, Sintra, wood, PVC and metal, with optional raised (textured) ink.' },
+      { name: 'Die-Cut Stickers', detail: 'Custom shapes for packaging, products and giveaways.' },
+      { name: 'Vinyl Decals & Labels', detail: 'Window decals, wall lettering and weatherproof product labels.' },
+      { name: 'PVC IDs & QR Stands', detail: 'Corporate IDs and acrylic QR stands printed in-house.' },
+    ],
+    goodFor: ['Product labels', 'Office branding', 'Packaging', 'Corporate giveaways'],
+    projectIds: ['smartdent-trading', 'nosh-standee', 'nami-truck-side'],
+  },
+  {
+    slug: 'laser-cutting-custom-fabrication',
+    title: 'Laser Cutting and Custom Fabrication',
+    navBlurb: 'Precision cut acrylic, metal & wood, built in-house',
+    icon: 'laser',
+    image: '/images/projects/cafe-wall-acrylic.jpg',
+    imageAlt: 'Laser-cut matte black 3D acrylic lettering installed on a curved cafe wall',
+    headline: 'Clean edges. Exact sizes. Built in our own shop.',
+    intro:
+      'Every piece is digitally designed and computer-generated, then precision laser-cut on our own equipment. If you can draw it, we can cut it, weld it and finish it. We take on all types of fabrication.',
+    offerings: [
+      { name: 'Laser Cutting', detail: 'Acrylic, wood, MDF and thin metal cut to your exact design.' },
+      { name: 'Metal Fabrication', detail: 'Frames, brackets, pylons and stands, cut and welded in-house.' },
+      { name: 'Displays & Pedestals', detail: 'Exhibition plinths, product displays and shop fixtures.' },
+      { name: 'Custom One-Offs', detail: 'Trophies, plaques, wall art and anything else you have in mind.' },
+    ],
+    goodFor: ['Shop fixtures', 'Wall lettering', 'Exhibition displays', 'One-off pieces'],
+    projectIds: ['cafe-wall-acrylic', 'viomi-pedestal', 'nosh-standee', 'nami-lightbox'],
+  },
+  {
+    slug: 'lightboxes-illuminated-signage',
+    title: 'Lightboxes and Illuminated Signage',
+    navBlurb: 'Panaflex, ACP, Duratrans & LED signs that glow at night',
+    icon: 'light',
+    image: '/images/projects/guadalupe-station-wide.jpg',
+    imageAlt: 'Illuminated EDSA Carousel transit station lightbox at Guadalupe',
+    headline: 'Seen from the street, day and night.',
+    intro:
+      'Weatherproof lightboxes and LED signs for storefronts, malls and public spaces, from simple Panaflex boxes to double-sided transit signage for the EDSA Carousel.',
+    offerings: [
+      { name: 'Panaflex Lightboxes', detail: 'Heavy-duty illuminated fascia and pylon signs for outdoor use.' },
+      { name: 'ACP Signage & Cladding', detail: 'Aluminium composite panel fascias with built-in lettering.' },
+      { name: 'Duratrans & Fabric Lightboxes', detail: 'Crisp backlit menu boards and mall displays.' },
+      { name: 'Blade & Double-Sided Signs', detail: 'Projecting signs seen from both directions of the street.' },
+    ],
+    goodFor: ['Storefronts', 'Malls & food parks', 'Transport & public works', 'Service centres'],
+    projectIds: ['guadalupe-station', 'nami-lightbox', 'rsystem-facade', 'kubo-sa-bayan'],
+  },
+  {
+    slug: 'event-backdrops-promotional-displays',
+    title: 'Event Backdrops and Promotional Displays',
+    navBlurb: 'Stage backdrops, booths, standees & photobooths',
+    icon: 'event',
+    image: '/images/projects/viomi-pedestal.jpg',
+    imageAlt: 'Illuminated acrylic exhibition pedestal for VIOMI / Zone 3 Minerals',
+    headline: 'Make the room look like your brand.',
+    intro:
+      'Backdrops, booths and displays for launches, trade shows, weddings and corporate events, printed and built in-house and set up on the day. Photobooth and Magazine Booth rentals are available through Disenyos Events & Creative.',
+    offerings: [
+      { name: 'Stage & Photo Backdrops', detail: 'Printed or built backdrops for launches, parties and press walls.' },
+      { name: 'Trade-Show Booths', detail: 'Booth walls, counters, pedestals and lit product displays.' },
+      { name: 'Standees & Roll-Ups', detail: 'Portable displays for lobbies, malls and events.' },
+      { name: 'Photobooth & Magazine Booth', detail: 'Rentals through Disenyos Events & Creative.' },
+    ],
+    goodFor: ['Product launches', 'Trade shows', 'Corporate events', 'Weddings & parties'],
+    projectIds: ['viomi-pedestal', 'nosh-standee', 'nami-truck-side'],
+  },
+  {
+    slug: 'design-production-installation',
+    title: 'Design, Production, and Installation',
+    navBlurb: 'One team from first sketch to final hand-over',
+    icon: 'install',
+    image: '/images/projects/guadalupe-station-install.jpg',
+    imageAlt: 'Disenyos crew installing the Guadalupe EDSA Carousel station sign',
+    headline: 'One team, from the first sketch to the last bolt.',
+    intro:
+      'We measure your site, design the sign, show you a realistic mock-up, build it in our shop and install it with our own crew, anywhere in Metro Manila and the provinces.',
+    offerings: [
+      { name: 'Site Survey & Measuring', detail: 'We visit, measure and check power and mounting points.' },
+      { name: 'Design & 3D Mock-Up', detail: 'Computer layouts that show the sign on your actual wall before we build.' },
+      { name: 'Production', detail: 'Printing, cutting, bending, wiring and testing in our own workshop.' },
+      { name: 'Installation & Hand-Over', detail: 'Safe mounting by trained crew, nationwide.' },
+    ],
+    goodFor: ['Contractors', 'Construction agencies', 'New branches', 'Rebranding'],
+    projectIds: ['guadalupe-station', 'rsystem-facade', 'kubo-sa-bayan'],
+  },
 ];

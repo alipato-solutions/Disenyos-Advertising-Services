@@ -1,19 +1,46 @@
 ---
-import { businessInfo } from '../data/siteData';
+import { businessInfo, services, projectCategories } from '../data/siteData';
 
-const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Process', href: '#process' },
-  { label: 'Contact', href: '#contact' },
+interface Props {
+  /** Slug of the current service or project-category page, to highlight it. */
+  current?: string;
+}
+const { current } = Astro.props;
+
+type SubItem = { label: string; href: string; slug: string };
+type NavLink = { label: string; href: string; sub?: { id: string; items: SubItem[] } };
+
+const navLinks: NavLink[] = [
+  { label: 'Home', href: '/#home' },
+  { label: 'About', href: '/#about' },
+  {
+    label: 'Services',
+    href: '/#services',
+    sub: {
+      id: 'services',
+      items: services.map((s) => ({ label: s.title, href: `/services/${s.slug}/`, slug: s.slug })),
+    },
+  },
+  {
+    label: 'Projects',
+    href: '/#projects',
+    sub: {
+      id: 'projects',
+      items: [
+        { label: 'All Projects', href: '/#projects', slug: '__all' },
+        ...projectCategories.map((c) => ({ label: c.label, href: `/projects/${c.slug}/`, slug: c.slug })),
+      ],
+    },
+  },
+  { label: 'Process', href: '/#process' },
+  { label: 'Contact', href: '/#contact' },
 ];
+const inGroup = (link: NavLink) => !!current && !!link.sub?.items.some((i) => i.slug === current);
 ---
 
 <header class="site-header" id="site-header">
   <div class="container nav-inner">
-    <a href="#home" class="brand" aria-label={businessInfo.name}>
+    <a href="/#home" class="brand" aria-label={businessInfo.name}>
       <img
         src="/images/logo.jpg"
         alt="Disenyos Advertising Services logo"
@@ -29,11 +56,47 @@ const navLinks = [
 
     <nav class="desktop-nav" aria-label="Primary navigation">
       {
-        navLinks.map((link) => (
-          <a href={link.href} class="nav-link">
-            {link.label}
-          </a>
-        ))
+        navLinks.map((link) =>
+          link.sub ? (
+            <div class="nav-item has-sub" data-sub>
+              <a href={link.href} class:list={['nav-link', { 'is-current': inGroup(link) }]}>
+                {link.label}
+              </a>
+              <button
+                type="button"
+                class="sub-toggle"
+                aria-expanded="false"
+                aria-controls={`${link.sub.id}-menu`}
+                aria-label={`Show ${link.label.toLowerCase()} pages`}
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="sub-panel" id={`${link.sub.id}-menu`}>
+                <div class="sub-panel-inner">
+                  <ul class="sub-grid">
+                    {link.sub.items.map((item, i) => (
+                      <li style={`--i:${i}`}>
+                        <a
+                          href={item.href}
+                          class:list={['sub-link', { 'is-active': current === item.slug }]}
+                          aria-current={current === item.slug ? 'page' : undefined}
+                        >
+                          <span class="sub-title">{item.label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <a href={link.href} class="nav-link">
+              {link.label}
+            </a>
+          )
+        )
       }
     </nav>
 
@@ -53,7 +116,7 @@ const navLinks = [
         </svg>
       </a>
 
-      <a href="#contact" class="quote-pill">GET A QUOTE</a>
+      <a href="/#contact" class="quote-pill">GET A QUOTE</a>
 
       <a href={businessInfo.phoneHref} class="phone-link">
         <span class="phone-badge" aria-hidden="true">
@@ -85,15 +148,35 @@ const navLinks = [
     <div class="container mobile-drawer-inner">
       <nav class="mobile-links" aria-label="Mobile navigation">
         {
-          navLinks.map((link) => (
-            <a href={link.href} class="mobile-link">
-              {link.label}
-            </a>
-          ))
+          navLinks.map((link) =>
+            link.sub ? (
+              <div class="mobile-sub" data-mobile-sub>
+                <button type="button" class="mobile-link mobile-sub-toggle" aria-expanded="false" aria-controls={`mobile-${link.sub.id}`}>
+                  {link.label}
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+                <ul class="mobile-sub-list" id={`mobile-${link.sub.id}`}>
+                  {link.sub.items.map((item) => (
+                    <li>
+                      <a href={item.href} class:list={['mobile-sub-link', { 'is-active': current === item.slug }]}>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <a href={link.href} class="mobile-link">
+                {link.label}
+              </a>
+            )
+          )
         }
       </nav>
       <div class="mobile-cta-group">
-        <a href="#contact" class="btn btn-primary" style="width: 100%;">Request Free Quote</a>
+        <a href="/#contact" class="btn btn-primary" style="width: 100%;">Request Free Quote</a>
         <a href={businessInfo.phoneHref} class="btn btn-outline-light" style="width: 100%;">
           Call {businessInfo.phoneDisplay}
         </a>
@@ -197,12 +280,132 @@ const navLinks = [
     transition: width var(--transition);
   }
 
-  .nav-link:hover {
+  .nav-link:hover,
+  .nav-link.is-current {
     color: var(--surface-white);
   }
 
-  .nav-link:hover::after {
+  .nav-link:hover::after,
+  .nav-link.is-current::after,
+  .has-sub.is-open .nav-link::after {
     width: 100%;
+  }
+
+  /* ---------- Services sub-navigation (desktop) ---------- */
+  .nav-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+  }
+
+  .sub-toggle {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 3px;
+    transition: transform var(--transition), color var(--transition);
+  }
+
+  .has-sub:hover .sub-toggle,
+  .has-sub.is-open .sub-toggle {
+    color: var(--crimson-bright);
+    transform: rotate(180deg);
+  }
+
+  .sub-toggle:focus-visible,
+  .sub-link:focus-visible {
+    outline: 2px solid var(--crimson-bright);
+    outline-offset: 2px;
+  }
+
+  .sub-panel {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: min(340px, 92vw);
+    padding-top: 1.1rem;
+    transform: translate(-50%, 10px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.32s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)), visibility 0s linear 0.32s;
+  }
+
+  .has-sub:hover .sub-panel,
+  .has-sub:focus-within .sub-panel,
+  .has-sub.is-open .sub-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+  }
+
+  .sub-panel-inner {
+    background: #12151b;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-top: 3px solid var(--crimson);
+    border-radius: var(--radius-md);
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+    padding: 0.6rem;
+  }
+
+  .sub-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .sub-grid li {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition-delay: calc(var(--i) * 30ms);
+  }
+
+  .has-sub:hover .sub-grid li,
+  .has-sub:focus-within .sub-grid li,
+  .has-sub.is-open .sub-grid li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sub-link {
+    display: block;
+    padding: 0.6rem 0.7rem;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition), padding-left var(--transition);
+  }
+
+  .sub-link:hover,
+  .sub-link.is-active {
+    padding-left: 1rem;
+  }
+
+  .sub-link:hover .sub-title,
+  .sub-link.is-active .sub-title {
+    color: var(--crimson-bright);
+  }
+
+  .sub-title {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--surface-white);
+    line-height: 1.25;
+    transition: color var(--transition);
+  }
+
+  .sub-link:hover,
+  .sub-link.is-active {
+    background: rgba(255, 255, 255, 0.05);
   }
 
   .nav-actions {
@@ -297,6 +500,8 @@ const navLinks = [
   }
 
   .mobile-drawer {
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
     background: rgba(15, 17, 21, 0.98);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding: 1.5rem 0 2rem;
@@ -316,6 +521,60 @@ const navLinks = [
     color: var(--surface-white);
     padding: 0.7rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  /* ---------- Services sub-navigation (mobile) ---------- */
+  .mobile-sub-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: left;
+  }
+
+  .mobile-sub-toggle svg {
+    color: var(--crimson-bright);
+    transition: transform var(--transition);
+  }
+
+  .mobile-sub-toggle[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .mobile-sub-list {
+    list-style: none;
+    display: none;
+    flex-direction: column;
+    padding: 0.4rem 0 0.6rem 0.4rem;
+  }
+
+  .mobile-sub.is-open .mobile-sub-list {
+    display: flex;
+    animation: subDrop 0.3s ease both;
+  }
+
+  @keyframes subDrop {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .mobile-sub-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-light-muted);
+    transition: color var(--transition);
+  }
+
+  .mobile-sub-link:hover,
+  .mobile-sub-link.is-active {
+    color: var(--surface-white);
   }
 
   .mobile-cta-group {
@@ -365,6 +624,57 @@ const navLinks = [
       drawer.setAttribute('hidden', '');
       toggle.setAttribute('aria-expanded', 'false');
     }
+  });
+
+  // Services sub-navigation: hover opens on desktop; the chevron and keyboard also work.
+  document.querySelectorAll<HTMLElement>('[data-sub]').forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>('.sub-toggle');
+    const setOpen = (open: boolean) => {
+      item.classList.toggle('is-open', open);
+      btn?.setAttribute('aria-expanded', String(open));
+    };
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!item.classList.contains('is-open'));
+    });
+    item.addEventListener('mouseleave', () => {
+      if (!item.contains(document.activeElement)) setOpen(false);
+    });
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        btn?.focus();
+      }
+    });
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node)) {
+        item.classList.remove('is-open');
+        btn?.setAttribute('aria-expanded', 'false');
+      }
+    });
+    item.querySelectorAll('.sub-link').forEach((a) =>
+      a.addEventListener('click', () => {
+        setOpen(false);
+        (document.activeElement as HTMLElement | null)?.blur();
+      })
+    );
+  });
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll<HTMLElement>('[data-sub].is-open').forEach((item) => {
+      if (!item.contains(e.target as Node)) {
+        item.classList.remove('is-open');
+        item.querySelector('.sub-toggle')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-mobile-sub]').forEach((wrap) => {
+    const btn = wrap.querySelector<HTMLButtonElement>('.mobile-sub-toggle');
+    btn?.addEventListener('click', () => {
+      const open = !wrap.classList.contains('is-open');
+      wrap.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
   });
 
   drawer?.querySelectorAll('a').forEach((link) => {

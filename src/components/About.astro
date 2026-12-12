@@ -1,5 +1,5 @@
 ---
-import { businessInfo } from '../data/siteData';
+import { businessInfo, whyChoose, targetAudience } from '../data/siteData';
 ---
 
 <section class="about-section" id="about">
@@ -37,8 +37,8 @@ import { businessInfo } from '../data/siteData';
           </svg>
         </div>
         <div>
-          <strong>BIR Registered</strong>
-          <span>Official Commercial Partner</span>
+          <strong>Since {businessInfo.established}</strong>
+          <span>BIR Registered Business</span>
         </div>
       </div>
     </div>
@@ -54,12 +54,14 @@ import { businessInfo } from '../data/siteData';
         spaces into unmistakable brand landmarks.
       </p>
       <p class="about-body">
-        Based in <strong>{businessInfo.location}</strong> with <strong>{businessInfo.serviceArea}</strong>,{' '}
-        <strong>{businessInfo.name}</strong> specializes in professional signage design, UV &amp;
-        eco-solvent printing, precision laser cutting, in-house fabrication, and turnkey on-site
-        installation. Whether you are launching a boutique coffee shop or outfitting an EDSA transit
-        station, our team delivers durable, eye-catching craftsmanship.
+        Making signs since <strong>{businessInfo.established}</strong> from our shop on{' '}
+        <strong>{businessInfo.location}</strong>, with <strong>{businessInfo.serviceArea}</strong>.
       </p>
+
+      <blockquote class="why-quote">
+        <span class="why-label">Why choose Disenyos?</span>
+        <p>{whyChoose}</p>
+      </blockquote>
 
       <div class="pillars-grid">
         <div class="pillar">
@@ -90,8 +92,15 @@ import { businessInfo } from '../data/siteData';
         </div>
       </div>
 
+      <div class="serve">
+        <span class="serve-label">Who we work with</span>
+        <ul>
+          {targetAudience.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+
       <div class="about-actions">
-        <a href="#projects" class="btn btn-primary">Explore Our Work</a>
+        <a href="#services" class="btn btn-primary">See Our Services</a>
         <a
           href={businessInfo.facebookUrl}
           target="_blank"
@@ -244,6 +253,68 @@ import { businessInfo } from '../data/siteData';
     color: var(--text-muted);
     font-size: 0.98rem;
     margin-bottom: 2rem;
+  }
+
+  .why-quote {
+    margin: 0 0 1.8rem;
+    padding: 1.2rem 1.35rem;
+    background: var(--surface-offwhite);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+  }
+
+  .why-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 0.4rem;
+  }
+
+  .why-quote p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .serve {
+    margin: 1.6rem 0 0.4rem;
+  }
+
+  .serve-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .serve ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .serve li {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.38rem 0.8rem;
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    color: var(--text-dark);
+    transition: border-color var(--transition), color var(--transition);
+  }
+
+  .serve li:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
   }
 
   .pillars-grid {

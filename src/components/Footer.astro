@@ -1,5 +1,5 @@
 ---
-import { businessInfo } from '../data/siteData';
+import { businessInfo, services } from '../data/siteData';
 
 const year = new Date().getFullYear();
 ---
@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href="#home" class="footer-logo-lockup">
+      <a href="/#home" class="footer-logo-lockup">
         <img src="/images/logo.jpg" alt="Disenyos Advertising Services" width="52" height="52" />
         <div>
           <span class="footer-brand-name">Disenyos</span>
@@ -24,24 +24,19 @@ const year = new Date().getFullYear();
     <div class="footer-col">
       <h4>Quick Links</h4>
       <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#projects">Latest Projects</a></li>
-        <li><a href="#process">How We Work</a></li>
-        <li><a href="#contact">Request a Quote</a></li>
+        <li><a href="/#home">Home</a></li>
+        <li><a href="/#about">About Us</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#projects">Latest Projects</a></li>
+        <li><a href="/#process">How We Work</a></li>
+        <li><a href="/#contact">Request a Quote</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
-      <h4>Core Services</h4>
+      <h4>Services</h4>
       <ul>
-        <li><a href="#services">Acrylic &amp; Stainless Signage</a></li>
-        <li><a href="#services">Panaflex &amp; Lightboxes</a></li>
-        <li><a href="#services">ACP &amp; Sintra Printing</a></li>
-        <li><a href="#services">UV &amp; Eco-Solvent Print</a></li>
-        <li><a href="#services">Vehicle Wrap &amp; Graphics</a></li>
-        <li><a href="#services">Laser Cutting &amp; Booths</a></li>
+        {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.title}</a></li>)}
       </ul>
     </div>
 
@@ -51,6 +46,7 @@ const year = new Date().getFullYear();
         <li><a href={businessInfo.phoneHref}>{businessInfo.phoneDisplay}</a></li>
         <li><a href={businessInfo.emailHref}>{businessInfo.email}</a></li>
         <li>{businessInfo.location}</li>
+        <li>Serving clients since {businessInfo.established}</li>
         <li>{businessInfo.serviceArea}</li>
         <li>
           <a

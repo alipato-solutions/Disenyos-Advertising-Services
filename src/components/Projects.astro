@@ -1,20 +1,25 @@
 ---
-import { projects } from '../data/siteData';
+import { projects, projectCategories, type ProjectCategoryKey } from '../data/siteData';
+
+interface Props {
+  /** On a category page: show only this category, without the section header and filters. */
+  category?: ProjectCategoryKey;
+}
+const { category } = Astro.props;
 
 const filters = [
   { key: 'all', label: 'All Projects' },
-  { key: '3d-led', label: '3D & LED Signage' },
-  { key: 'lightboxes', label: 'Lightboxes & Transit' },
-  { key: 'interior', label: 'Interior & Display' },
-  { key: 'vehicle-wraps', label: 'Vehicle Wraps' },
+  ...projectCategories.map((c) => ({ key: c.key, label: c.label })),
 ];
+const shown = category ? projects.filter((p) => p.category === category) : projects;
 ---
 
-<section class="projects-section" id="projects">
+<section class:list={['projects-section', { 'projects-section--category': category }]} id="projects">
   <!-- Subtle Topographic Contour Pattern matching the reference image -->
   <div class="topo-bg" aria-hidden="true"></div>
 
   <div class="container projects-inner">
+    {!category && (
     <div class="projects-header reveal">
       <span class="eyebrow">RECENTLY COMPLETED</span>
       <h2 class="section-title">Our Latest Projects</h2>
@@ -40,10 +45,11 @@ const filters = [
         }
       </div>
     </div>
+    )}
 
     <div class="projects-grid" id="projects-grid">
       {
-        projects.map((project, idx) => (
+        shown.map((project, idx) => (
           <article
             class="project-card reveal"
             data-category={project.category}
@@ -98,7 +104,7 @@ const filters = [
         <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous project">
           &#8592;
         </button>
-        <img id="lightbox-img" src="" alt="" />
+        <img id="lightbox-img" src={shown[0]?.image} alt="" loading="lazy" />
         <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next project">
           &#8594;
         </button>
@@ -112,7 +118,7 @@ const filters = [
         <h3 id="lightbox-client"></h3>
         <p class="lightbox-title" id="lightbox-title"></p>
         <p class="lightbox-specs" id="lightbox-specs"></p>
-        <a href="#contact" class="btn btn-primary lightbox-cta" id="lightbox-quote-btn">
+        <a href="/#contact" class="btn btn-primary lightbox-cta" id="lightbox-quote-btn">
           Inquire Similar Project
         </a>
       </div>
@@ -121,6 +127,10 @@ const filters = [
 </section>
 
 <style>
+  .projects-section--category {
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+  }
+
   .projects-section {
     position: relative;
     padding: var(--section-pad) 0;

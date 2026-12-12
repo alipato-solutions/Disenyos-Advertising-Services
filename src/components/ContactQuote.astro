@@ -1,5 +1,5 @@
 ---
-import { businessInfo, allCapabilities } from '../data/siteData';
+import { businessInfo, services } from '../data/siteData';
 ---
 
 <section class="contact-section" id="contact">
@@ -12,8 +12,8 @@ import { businessInfo, allCapabilities } from '../data/siteData';
       <h2 class="section-title section-title--light">Ready To Make Your Brand Stand Out?</h2>
       <div class="accent-bar"></div>
       <p class="contact-lead">
-        Send us your logo, dimensions, or signage concept for a fast quotation. We fabricate in
-        South Caloocan and install nationwide across the Philippines.
+        Send us your logo, dimensions, or signage concept for a fast quotation. Every job is custom, so
+        every quote is too. We fabricate on Reparo Rd. Caloocan and install nationwide across the Philippines.
       </p>
 
       <div class="info-cards">
@@ -115,8 +115,8 @@ import { businessInfo, allCapabilities } from '../data/siteData';
           <span>Service Needed *</span>
           <select name="service" required>
             <option value="">Select a signage or print service...</option>
-            {allCapabilities.map((c) => <option value={c.name}>{c.name}</option>)}
-            <option value="Custom / Multiple Services">Custom / Multiple Services</option>
+            {services.map((c) => <option value={c.title} data-slug={c.slug}>{c.title}</option>)}
+            <option value="Other Fabrication / Multiple Services">Other Fabrication / Multiple Services</option>
           </select>
         </label>
 
@@ -408,4 +408,11 @@ import { businessInfo, allCapabilities } from '../data/siteData';
     }
     window.open(messengerUrl, '_blank', 'noopener,noreferrer');
   });
+
+  // Pre-select the service when arriving from a service page (/?service=<slug>#contact)
+  const wanted = new URLSearchParams(window.location.search).get('service');
+  if (wanted) {
+    const opt = document.querySelector(`select[name="service"] option[data-slug="${CSS.escape(wanted)}"]`);
+    if (opt) opt.selected = true;
+  }
 </script>
