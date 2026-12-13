@@ -1,0 +1,329 @@
+---
+import { projectCategories, type GalleryPhoto } from '../data/siteData';
+
+interface Props {
+  photos: GalleryPhoto[];
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  /** Show each photo's project category as a tag (useful on service pages, which mix categories). */
+  showCategory?: boolean;
+  tone?: 'light' | 'offwhite';
+}
+
+const { photos, eyebrow = 'PHOTOS', title, intro, showCategory = false, tone = 'offwhite' } = Astro.props;
+const labelFor = (key: GalleryPhoto['category']) => projectCategories.find((c) => c.key === key)?.label ?? '';
+---
+
+{
+  photos.length > 0 && (
+    <section class={`gallery gallery--${tone}`} data-gallery>
+      <div class="container">
+        <div class="gallery-head reveal">
+          <div>
+            <span class="eyebrow">{eyebrow}</span>
+            <h2 class="section-title">{title}</h2>
+            <div class="accent-bar" />
+          </div>
+          <p class="gallery-note">
+            {intro ?? 'Real photos of finished jobs and installs, straight from our Facebook page.'}
+            <span class="gallery-count">
+              {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
+            </span>
+          </p>
+        </div>
+
+        <ul class="gallery-grid">
+          {photos.map((p, i) => (
+            <li class="gallery-item reveal">
+              <button
+                type="button"
+                class="gallery-btn"
+                data-index={i}
+                data-src={p.src}
+                data-alt={p.alt}
+                aria-label={`Open photo: ${p.alt}`}
+              >
+                <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+                {showCategory && <span class="gallery-tag">{labelFor(p.category)}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <dialog class="lightbox" aria-label="Photo viewer">
+        <button type="button" class="lb-close" data-lb="close" aria-label="Close">
+          &times;
+        </button>
+        <button type="button" class="lb-nav lb-prev" data-lb="prev" aria-label="Previous photo">
+          &larr;
+        </button>
+        <figure class="lb-figure">
+          <img class="lb-img" src={photos[0].src} alt={photos[0].alt} loading="lazy" decoding="async" />
+          <figcaption class="lb-caption" />
+        </figure>
+        <button type="button" class="lb-nav lb-next" data-lb="next" aria-label="Next photo">
+          &rarr;
+        </button>
+      </dialog>
+    </section>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLButtonElement>('.gallery-btn')];
+    const dlg = root.querySelector<HTMLDialogElement>('.lightbox');
+    const img = root.querySelector<HTMLImageElement>('.lb-img');
+    const cap = root.querySelector<HTMLElement>('.lb-caption');
+    if (!dlg || !img || !cap || !items.length) return;
+    let current = 0;
+
+    const show = (i: number) => {
+      current = (i + items.length) % items.length;
+      const b = items[current];
+      img.src = b.dataset.src ?? '';
+      img.alt = b.dataset.alt ?? '';
+      cap.textContent = `${b.dataset.alt ?? ''}  ·  ${current + 1} / ${items.length}`;
+    };
+
+    items.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        show(i);
+        dlg.showModal();
+      }),
+    );
+
+    dlg.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const action = t.closest<HTMLElement>('[data-lb]')?.dataset.lb;
+      if (action === 'close' || t === dlg) dlg.close();
+      else if (action === 'prev') show(current - 1);
+      else if (action === 'next') show(current + 1);
+    });
+
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+
+    dlg.addEventListener('close', () => items[current]?.focus());
+  });
+</script>
+
+<style>
+  .gallery {
+    padding: var(--section-pad) 0;
+  }
+
+  .gallery--offwhite {
+    background: var(--surface-offwhite);
+  }
+
+  .gallery--light {
+    background: var(--surface-white);
+  }
+
+  .gallery-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .gallery-note {
+    max-width: 30rem;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .gallery-count {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+
+  .gallery-grid {
+    list-style: none;
+    columns: 3 280px;
+    column-gap: 1rem;
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  .gallery-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--charcoal);
+    cursor: zoom-in;
+  }
+
+  .gallery-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform var(--transition), filter var(--transition);
+  }
+
+  .gallery-btn:hover img,
+  .gallery-btn:focus-visible img {
+    transform: scale(1.035);
+    filter: brightness(1.06);
+  }
+
+  .gallery-btn:focus-visible {
+    outline: 3px solid var(--crimson);
+    outline-offset: 3px;
+  }
+
+  .gallery-tag {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background: rgba(15, 17, 21, 0.82);
+    color: var(--text-light);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 11, 14, 0.94);
+    color: var(--text-light);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(10, 11, 14, 0.6);
+  }
+
+  .lb-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 3.5rem 0 1.5rem;
+    min-width: 0;
+  }
+
+  .lb-img {
+    max-width: 100%;
+    max-height: calc(100vh - 8rem);
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
+  .lb-caption {
+    font-size: 0.9rem;
+    color: var(--text-light-muted);
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  .lb-nav,
+  .lb-close {
+    border: 0;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: background var(--transition);
+  }
+
+  .lb-nav {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 clamp(0.5rem, 2vw, 1.5rem);
+    border-radius: 50%;
+  }
+
+  .lb-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    font-size: 1.8rem;
+  }
+
+  .lb-nav:hover,
+  .lb-close:hover,
+  .lb-nav:focus-visible,
+  .lb-close:focus-visible {
+    background: var(--crimson);
+    outline: none;
+  }
+
+  @media (max-width: 640px) {
+    .gallery-grid {
+      columns: 2 150px;
+      column-gap: 0.6rem;
+    }
+
+    .gallery-item {
+      margin-bottom: 0.6rem;
+    }
+
+    .lightbox[open] {
+      grid-template-columns: 1fr;
+    }
+
+    .lb-nav {
+      position: absolute;
+      bottom: 1rem;
+    }
+
+    .lb-prev {
+      left: 1rem;
+    }
+
+    .lb-next {
+      right: 1rem;
+    }
+
+    .lb-figure {
+      padding-bottom: 5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-btn img {
+      transition: none;
+    }
+  }
+</style>

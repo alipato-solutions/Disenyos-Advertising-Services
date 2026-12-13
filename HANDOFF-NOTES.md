@@ -26,4 +26,9 @@ Update of 2026-12-13, from the client's website form (Bhea Gabriana, Owner).
 - Category names are ours: the Facebook albums are not sorted by type. Ask the client if they want other groupings.
 
 ## Photos
-- No new stock photos. Every service page reuses the client's own project photos already in `public/images/projects/`.
+- No stock photos. Every image is the client's own work.
+- 44 more job photos pulled from the client's public Facebook Photos tab (2026-12-13), resized to 1600px max and sorted into `public/images/gallery/<project-category>/`. They're listed in `galleryPhotos` in `src/data/siteData.ts`, each with one project category and the service pages it appears on.
+- New "Photo gallery" section (`src/components/PhotoGallery.astro`, tap to view full size) on every project category page and every service page.
+- Left out: promo flyers, before/after collages and 3D mockups from the same feed (not real job photos).
+- New job added from these photos: Nami Art Gallery painted-field van wrap. Event Backdrops service hero is now the real VIOMI booth photo.
+- Interior & Reception has only 1 new photo (cafe wall); ask the client for more clinic/office interiors.

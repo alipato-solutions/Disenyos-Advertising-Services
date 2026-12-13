@@ -3,10 +3,12 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import ServiceIcon from '../../components/ServiceIcon.astro';
+import PhotoGallery from '../../components/PhotoGallery.astro';
 import {
   businessInfo,
   services,
   projects,
+  galleryPhotos,
   workflowSteps,
   whyChoose,
   pricingNote,
@@ -26,6 +28,7 @@ const index = services.findIndex((s) => s.slug === service.slug);
 const related = service.projectIds
   .map((id) => projects.find((p) => p.id === id))
   .filter((p): p is (typeof projects)[number] => Boolean(p));
+const photos = galleryPhotos.filter((p) => p.services.includes(service.slug));
 const others = services.filter((s) => s.slug !== service.slug);
 const next = services[(index + 1) % services.length];
 const num = String(index + 1).padStart(2, '0');
@@ -174,6 +177,14 @@ const total = String(services.length).padStart(2, '0');
         </section>
       )
     }
+
+    <PhotoGallery
+      photos={photos}
+      eyebrow="FROM OUR WORK"
+      title={`${service.title} in photos`}
+      intro="Real jobs and installs from our Facebook page. Tap any photo to see it full size."
+      showCategory
+    />
 
     <!-- Other services -->
     <section class="svc-more">

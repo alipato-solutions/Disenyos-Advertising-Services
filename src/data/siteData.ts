@@ -316,6 +316,73 @@ export const projects: ProjectItem[] = [
     specs: 'Custom-fabricated matte black exhibition plinth with clear acrylic showcase collar and integrated LED edge lighting.',
     image: '/images/projects/viomi-pedestal.jpg',
   },
+  {
+    id: 'nami-sunflower-van',
+    title: 'Painted-Field Art Van Wrap',
+    client: 'Nami Art Gallery',
+    category: 'vehicle-wraps',
+    categoryLabel: 'Vehicle Wraps',
+    location: 'Metro Manila',
+    specs: 'Full-body wrap printed from a painted flower-field artwork, with the gallery name in a black band along the base. Printed, laminated and installed in-house.',
+    image: '/images/gallery/vehicle-wraps/nami-sunflower-van.jpg',
+  },
+];
+
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+  category: ProjectCategoryKey;
+  services: string[];
+  width: number;
+  height: number;
+}
+
+/* Real job photos from the Disenyos Facebook page, sorted by project category and tagged with the service pages they show on. */
+export const galleryPhotos: GalleryPhoto[] = [
+  { src: '/images/gallery/3d-led-signage/casa-de-lucas-lit.jpg', alt: "Halo-lit mirror stainless Casa de Lucas script on a white lobby wall", category: '3d-led', services: ['acrylic-stainless-steel-signage'], width: 1600, height: 1200 },
+  { src: '/images/gallery/3d-led-signage/casa-de-lucas-closeup.jpg', alt: "Close-up of the mirror stainless Casa de Lucas lettering and its warm halo", category: '3d-led', services: ['acrylic-stainless-steel-signage', 'laser-cutting-custom-fabrication'], width: 1600, height: 1200 },
+  { src: '/images/gallery/3d-led-signage/casa-de-lucas-wall.jpg', alt: "Casa de Lucas lobby sign with planters on either side", category: '3d-led', services: ['acrylic-stainless-steel-signage'], width: 1600, height: 1200 },
+  { src: '/images/gallery/3d-led-signage/rsystem-facade-night.jpg', alt: "R. System Automotive Service Center facade lit at night", category: '3d-led', services: ['acrylic-stainless-steel-signage', 'lightboxes-illuminated-signage'], width: 1086, height: 1448 },
+  { src: '/images/gallery/3d-led-signage/rsystem-letters-day.jpg', alt: "R. System 3D metallic letters on the black fascia by day", category: '3d-led', services: ['acrylic-stainless-steel-signage'], width: 1600, height: 1200 },
+  { src: '/images/gallery/3d-led-signage/rsystem-install-scaffold.jpg', alt: "Crew on scaffolding mounting the R. System sign", category: '3d-led', services: ['design-production-installation'], width: 1600, height: 1200 },
+  { src: '/images/gallery/3d-led-signage/rsystem-install-fascia.jpg', alt: "Installers fixing the Automotive Service Center letters on the fascia", category: '3d-led', services: ['design-production-installation'], width: 1600, height: 1200 },
+  { src: '/images/gallery/3d-led-signage/kubo-sa-bayan-lit.jpg', alt: "Kubo sa Bayan II illuminated logo on a natural stone wall", category: '3d-led', services: ['acrylic-stainless-steel-signage', 'lightboxes-illuminated-signage'], width: 1086, height: 1448 },
+  { src: '/images/gallery/3d-led-signage/kubo-sa-bayan-dining.jpg', alt: "Kubo sa Bayan II sign above the restaurant dining area", category: '3d-led', services: ['acrylic-stainless-steel-signage'], width: 1200, height: 1600 },
+  { src: '/images/gallery/3d-led-signage/kubo-sa-bayan-night.jpg', alt: "Kubo sa Bayan II sign glowing on the stone facade at night", category: '3d-led', services: ['lightboxes-illuminated-signage'], width: 1200, height: 1600 },
+  { src: '/images/gallery/3d-led-signage/kubo-sa-bayan-night-install.jpg', alt: "Installer on scaffolding wiring the Kubo sa Bayan sign at night", category: '3d-led', services: ['design-production-installation'], width: 1200, height: 1600 },
+  { src: '/images/gallery/3d-led-signage/kubo-sa-bayan-install.jpg', alt: "Two installers fitting the Kubo sa Bayan letters on stone", category: '3d-led', services: ['design-production-installation'], width: 1600, height: 900 },
+  { src: '/images/gallery/3d-led-signage/kubo-sa-bayan-day-install.jpg', alt: "Installer on a ladder placing the Kubo sa Bayan sign", category: '3d-led', services: ['design-production-installation'], width: 1600, height: 900 },
+  { src: '/images/gallery/3d-led-signage/kubo-sa-bayan-scaffold.jpg', alt: "Crew on scaffolding during the Kubo sa Bayan facade install", category: '3d-led', services: ['design-production-installation'], width: 1600, height: 900 },
+  { src: '/images/gallery/lightboxes-transit/guadalupe-station-day.jpg', alt: "Guadalupe EDSA Carousel station lightbox seen from the road", category: 'lightboxes', services: ['lightboxes-illuminated-signage'], width: 1600, height: 1200 },
+  { src: '/images/gallery/lightboxes-transit/guadalupe-station-night.jpg', alt: "Guadalupe station lightbox lit at night over the platform entrance", category: 'lightboxes', services: ['lightboxes-illuminated-signage'], width: 1200, height: 1600 },
+  { src: '/images/gallery/lightboxes-transit/guadalupe-loading-zone.jpg', alt: "Loading Zone Southbound wayfinding lightbox at Guadalupe station", category: 'lightboxes', services: ['lightboxes-illuminated-signage'], width: 1200, height: 1600 },
+  { src: '/images/gallery/lightboxes-transit/guadalupe-night-install.jpg', alt: "Crew on a scaffold installing the Guadalupe station sign at night", category: 'lightboxes', services: ['design-production-installation'], width: 1200, height: 1600 },
+  { src: '/images/gallery/lightboxes-transit/guadalupe-mounting.jpg', alt: "Installers mounting the pill-shaped Guadalupe lightbox", category: 'lightboxes', services: ['design-production-installation'], width: 1200, height: 1600 },
+  { src: '/images/gallery/lightboxes-transit/rsystem-icons-night.jpg', alt: "Row of backlit service icon lightboxes on the R. System facade at night", category: 'lightboxes', services: ['lightboxes-illuminated-signage'], width: 1600, height: 1200 },
+  { src: '/images/gallery/lightboxes-transit/rsystem-icons-corner.jpg', alt: "R. System icon lightboxes wrapping the corner of the building", category: 'lightboxes', services: ['lightboxes-illuminated-signage'], width: 1600, height: 1200 },
+  { src: '/images/gallery/lightboxes-transit/rsystem-icons-front.jpg', alt: "R. System icon lightboxes above the glass shop front", category: 'lightboxes', services: ['lightboxes-illuminated-signage'], width: 1600, height: 1200 },
+  { src: '/images/gallery/interior-reception/cafe-another-cup-wall.jpg', alt: "3D lettering reading “let’s have another cup.” on a curved cafe wall", category: 'interior', services: ['acrylic-stainless-steel-signage', 'laser-cutting-custom-fabrication'], width: 1086, height: 1448 },
+  { src: '/images/gallery/displays-events/viomi-booth-backdrop.jpg', alt: "VIOMI Zone 3 Minerals booth with printed backdrop and black pedestals", category: 'displays', services: ['event-backdrops-promotional-displays', 'uv-sticker-printing'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-booth-wide.jpg', alt: "VIOMI exhibit wall with blue-lit pedestals and mineral displays", category: 'displays', services: ['event-backdrops-promotional-displays'], width: 1080, height: 565 },
+  { src: '/images/gallery/displays-events/viomi-pedestal-magnesium.jpg', alt: "Magnesium pedestal with acrylic label and fabricated mineral", category: 'displays', services: ['event-backdrops-promotional-displays'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-pedestal-calcium.jpg', alt: "Calcium pedestal in front of the mountain-lake backdrop", category: 'displays', services: ['event-backdrops-promotional-displays'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-pedestal-potassium.jpg', alt: "Potassium pedestal with its fabricated mineral sample", category: 'displays', services: ['event-backdrops-promotional-displays'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-pedestal-strontium.jpg', alt: "Strontium and Metasilicate pedestals with acrylic name plates", category: 'displays', services: ['event-backdrops-promotional-displays'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-rock-foam-core.jpg', alt: "Carved foam core for a display mineral, before painting", category: 'displays', services: ['laser-cutting-custom-fabrication'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-rock-crystals.jpg', alt: "Foam mineral base with resin crystals being added", category: 'displays', services: ['laser-cutting-custom-fabrication'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-rock-strontium.jpg', alt: "Finished black strontium display rock in the workshop", category: 'displays', services: ['laser-cutting-custom-fabrication'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-rock-calcium.jpg', alt: "Finished calcium display rock painted in sandstone tones", category: 'displays', services: ['laser-cutting-custom-fabrication'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-label-potassium.jpg', alt: "Laser-cut black acrylic Potassium label held in the workshop", category: 'displays', services: ['laser-cutting-custom-fabrication', 'uv-sticker-printing'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/viomi-label-potassium-flat.jpg', alt: "Printed acrylic name plate for the Potassium pedestal", category: 'displays', services: ['uv-sticker-printing'], width: 1200, height: 1600 },
+  { src: '/images/gallery/displays-events/nosh-standee-front.jpg', alt: "NOSH Catering oval table standee with mirror gold letters", category: 'displays', services: ['event-backdrops-promotional-displays', 'acrylic-stainless-steel-signage'], width: 1600, height: 1200 },
+  { src: '/images/gallery/displays-events/nosh-standee-side.jpg', alt: "Side view of the NOSH standee showing the gold mirror edge", category: 'displays', services: ['laser-cutting-custom-fabrication'], width: 900, height: 1600 },
+  { src: '/images/gallery/displays-events/nosh-standee-hand.jpg', alt: "NOSH standee held up in the workshop after finishing", category: 'displays', services: ['laser-cutting-custom-fabrication'], width: 900, height: 1600 },
+  { src: '/images/gallery/vehicle-wraps/nami-sunflower-van.jpg', alt: "Box truck wrapped in a painted flower-field artwork for Nami Art Gallery", category: 'vehicle-wraps', services: ['digital-large-format-printing'], width: 1200, height: 1600 },
+  { src: '/images/gallery/vehicle-wraps/nami-sunflower-van-rear.jpg', alt: "Rear corner of the flower-field van wrap", category: 'vehicle-wraps', services: ['digital-large-format-printing'], width: 1200, height: 1600 },
+  { src: '/images/gallery/vehicle-wraps/nami-manilart-side.jpg', alt: "Nami Art Gallery Manilart truck wrap, full side", category: 'vehicle-wraps', services: ['digital-large-format-printing'], width: 1600, height: 1200 },
+  { src: '/images/gallery/vehicle-wraps/nami-manilart-angle.jpg', alt: "Manilart truck wrap seen from the front corner", category: 'vehicle-wraps', services: ['digital-large-format-printing'], width: 1200, height: 1600 },
+  { src: '/images/gallery/vehicle-wraps/nami-manilart-rear-angle.jpg', alt: "Manilart truck wrap seen from the rear corner", category: 'vehicle-wraps', services: ['digital-large-format-printing'], width: 1200, height: 1600 },
+  { src: '/images/gallery/vehicle-wraps/nami-rear-doors.jpg', alt: "Rear door wrap with gold Nami logo, QR code and fleet markings", category: 'vehicle-wraps', services: ['digital-large-format-printing', 'uv-sticker-printing'], width: 1200, height: 1600 },
 ];
 
 export const processMetrics = [
@@ -399,7 +466,7 @@ export const services: ServicePage[] = [
       { name: 'Vehicle Wraps', detail: 'Full or partial wraps for cars, vans and box trucks that turn a fleet into moving billboards.' },
     ],
     goodFor: ['Store launches & sales', 'Construction hoardings', 'Fleet branding', 'Office walls'],
-    projectIds: ['nami-truck-side', 'smartdent-trading', 'guadalupe-station'],
+    projectIds: ['nami-truck-side', 'nami-sunflower-van', 'smartdent-trading', 'guadalupe-station'],
   },
   {
     slug: 'acrylic-stainless-steel-signage',
@@ -482,8 +549,8 @@ export const services: ServicePage[] = [
     title: 'Event Backdrops and Promotional Displays',
     navBlurb: 'Stage backdrops, booths, standees & photobooths',
     icon: 'event',
-    image: '/images/projects/viomi-pedestal.jpg',
-    imageAlt: 'Illuminated acrylic exhibition pedestal for VIOMI / Zone 3 Minerals',
+    image: '/images/gallery/displays-events/viomi-booth-backdrop.jpg',
+    imageAlt: 'VIOMI Zone 3 Minerals exhibit booth with printed backdrop and lit pedestals',
     headline: 'Make the room look like your brand.',
     intro:
       'Backdrops, booths and displays for launches, trade shows, weddings and corporate events, printed and built in-house and set up on the day. Photobooth and Magazine Booth rentals are available through Disenyos Events & Creative.',

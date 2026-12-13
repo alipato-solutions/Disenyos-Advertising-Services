@@ -3,10 +3,12 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import Projects from '../../components/Projects.astro';
+import PhotoGallery from '../../components/PhotoGallery.astro';
 import {
   businessInfo,
   projects,
   projectCategories,
+  galleryPhotos,
   services,
   type ProjectCategory,
 } from '../../data/siteData';
@@ -22,6 +24,7 @@ interface Props {
 const { cat } = Astro.props;
 const count = projects.filter((p) => p.category === cat.key).length;
 const service = services.find((s) => s.slug === cat.serviceSlug);
+const photos = galleryPhotos.filter((p) => p.category === cat.key);
 const others = projectCategories
   .filter((c) => c.slug !== cat.slug)
   .map((c) => ({ ...c, count: projects.filter((p) => p.category === c.key).length }));
@@ -64,6 +67,14 @@ const others = projectCategories
     </section>
 
     <Projects category={cat.key} />
+
+    <PhotoGallery
+      photos={photos}
+      eyebrow="PHOTO GALLERY"
+      title={`More ${cat.label} photos`}
+      intro="Finished signs, close-ups and our crew on site. Tap any photo to see it full size."
+      tone="light"
+    />
 
     <section class="cat-more">
       <div class="container">
